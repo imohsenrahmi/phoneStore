@@ -12,3 +12,7 @@ coverage/
 .DS_Store
 download/*.zip
 .af-smoke-harness.html
+
+.env
+.env.*
+!.env.example

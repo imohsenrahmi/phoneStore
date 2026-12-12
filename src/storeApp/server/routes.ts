@@ -241,7 +241,7 @@ router.post('/store/orders', (req, res) => {
         return;
     }
     const shipping = getSetting('shipping', { fee: 0, freeThreshold: 0, eta: '' });
-    const policies = getSetting('policies', { returns: '', warranty: '', privacy: '', terms: '', faqs: [], bankAccount: '', bankOwner: '' });
+    //const policies = getSetting('policies', { returns: '', warranty: '', privacy: '', terms: '', faqs: [], bankAccount: '', bankOwner: '' });
     const orderId = newId();
     const orderNo = `AF-${new Date().toISOString().slice(2, 10).replaceAll('-', '')}-${randomBytes(3).toString('hex').toUpperCase()}`;
     const order = db.transaction(() => {

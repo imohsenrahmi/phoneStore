@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-server/
+data/
+uploads/*
+!uploads/.gitkeep
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+coverage/
+.DS_Store
+download/*.zip
+.af-smoke-harness.html

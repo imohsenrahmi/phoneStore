@@ -1,0 +1,164 @@
+/* ==========================================================================
+   AFSHAR MODULE PALETTES — one distinct identity per business line.
+   store → emerald   ·   sim → royal blue + amber   ·   repair → saffron/petrol
+   global (landing) → teal navy (reference poster palette)
+
+   Each module redefines the core --lux-* tokens on <html data-module="…">,
+   in BOTH themes. Every component (header, footer, buttons, chips, inputs,
+   focus rings, switchbar, bottom nav, toasts, skeletons) consumes those
+   tokens through luxury-base.css, so the whole page re-skins instantly.
+   Imported LAST — these rules win over every earlier layer.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- STORE — emerald */
+html[data-module="store"] {
+  --lux-canvas:#EFF6F1; --lux-surface:#FFFFFF; --lux-surface-2:#F2F8F4;
+  --lux-surface-3:#E6F0E9; --lux-surface-4:#D8E8DE;
+  --lux-ink:#0A2418; --lux-text:#143024; --lux-text-2:#3D5C4C;
+  --lux-muted:#5B7A69; --lux-faint:#87A394;
+  --lux-line:#D7E6DC; --lux-line-2:#C3D9CB; --lux-line-strong:#9FC0AC;
+  --lux-accent:#0F9D6C; --lux-accent-strong:#0B7E56;
+  --lux-accent-soft:rgba(15,157,108,.11); --lux-accent-ink:#0B7E56;
+  --lux-glass:rgba(255,255,255,.8); --lux-glass-strong:rgba(255,255,255,.92);
+  --lux-glow:0 0 0 1px rgba(15,157,108,.25), 0 8px 24px rgba(15,157,108,.18);
+  --lux-footer-grad:linear-gradient(180deg,#0E2C1F 0%,#0A2117 55%,#071710 100%);
+  --lux-topline:#0C2419;
+}
+html[data-theme="dark"][data-module="store"] {
+  --lux-canvas:#0A1611; --lux-surface:#0F1F17; --lux-surface-2:#152A1F;
+  --lux-surface-3:#1D3A2A; --lux-surface-4:#274D37;
+  --lux-ink:#EEF7F1; --lux-text:#DCEDE2; --lux-text-2:#B2CDBC;
+  --lux-muted:#7E9C8C; --lux-faint:#5F7C6C;
+  --lux-line:#1B3527; --lux-line-2:#284A36; --lux-line-strong:#3A6A4F;
+  --lux-accent:#3BD69A; --lux-accent-strong:#7CE9BD;
+  --lux-accent-soft:rgba(59,214,154,.14); --lux-accent-ink:#8FF0C6;
+  --lux-glass:rgba(9,24,17,.74); --lux-glass-strong:rgba(11,29,20,.88);
+  --lux-gold:#DDBC74; --lux-gold-soft:rgba(221,188,116,.13);
+  --lux-glow:0 0 0 1px rgba(59,214,154,.3), 0 10px 30px rgba(59,214,154,.16);
+  --lux-footer-grad:linear-gradient(180deg,#0C2719 0%,#081B11 55%,#05130C 100%);
+  --lux-topline:#081B11;
+}
+html[data-module="store"] .ax-button--primary, html[data-module="store"] .btn-primary {
+  background:linear-gradient(135deg,#19B87E,#0F9D6C 60%,#0B7E56);
+  box-shadow:0 2px 10px rgba(15,157,108,.35), inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="dark"][data-module="store"] .ax-button--primary,
+html[data-theme="dark"][data-module="store"] .btn-primary {
+  background:linear-gradient(135deg,#3BD69A,#19B87E 65%);
+  color:#04241A; box-shadow:0 4px 18px rgba(59,214,154,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="dark"][data-module="store"] .ax-button--primary .ax-spinner,
+html[data-theme="dark"][data-module="store"] .btn-primary .ax-spinner { border-color:rgba(4,36,26,.4); border-top-color:#04241A; }
+html[data-module="store"] .af-unified-footer { background:var(--lux-footer-grad) !important; }
+html[data-module="store"] .af-unified-footer::before { background:var(--lux-canvas); }
+html[data-module="store"] .ax-boot-screen { background:#0A1F15; }
+
+/* ---------------------------------------------------------------- SIM — royal blue + amber */
+html[data-module="sim"] {
+  --lux-canvas:#EFF4FB; --lux-surface:#FFFFFF; --lux-surface-2:#F2F6FC;
+  --lux-surface-3:#E7EEF8; --lux-surface-4:#D9E4F2;
+  --lux-ink:#0B1D3C; --lux-text:#142744; --lux-text-2:#3C5578;
+  --lux-muted:#5C7494; --lux-faint:#8AA0BC;
+  --lux-line:#D5E1F1; --lux-line-2:#C0D2E9; --lux-line-strong:#9AB6D8;
+  --lux-accent:#1F6FEB; --lux-accent-strong:#1652C4;
+  --lux-accent-soft:rgba(31,111,235,.10); --lux-accent-ink:#1652C4;
+  --lux-glass:rgba(255,255,255,.8); --lux-glass-strong:rgba(255,255,255,.92);
+  --lux-glow:0 0 0 1px rgba(31,111,235,.24), 0 8px 24px rgba(31,111,235,.18);
+  --lux-footer-grad:linear-gradient(180deg,#0E2242 0%,#0A1A34 55%,#071226 100%);
+  --lux-topline:#0A1A34;
+}
+html[data-theme="dark"][data-module="sim"] {
+  --lux-canvas:#0A1220; --lux-surface:#101B30; --lux-surface-2:#162540;
+  --lux-surface-3:#1D3050; --lux-surface-4:#26405F;
+  --lux-ink:#ECF2FB; --lux-text:#DBE6F4; --lux-text-2:#AFC4DE; --lux-muted:#7B93B4; --lux-faint:#5C7494;
+  --lux-line:#1B2C48; --lux-line-2:#283E60; --lux-line-strong:#3C5C86;
+  --lux-accent:#5FA1FF; --lux-accent-strong:#93BEFF;
+  --lux-accent-soft:rgba(95,161,255,.14); --lux-accent-ink:#A5C6FF;
+  --lux-glass:rgba(9,17,32,.74); --lux-glass-strong:rgba(12,22,40,.88);
+  --lux-gold:#DDBC74; --lux-gold-soft:rgba(221,188,116,.13);
+  --lux-glow:0 0 0 1px rgba(95,161,255,.3), 0 10px 30px rgba(95,161,255,.16);
+  --lux-footer-grad:linear-gradient(180deg,#0C1D3A 0%,#091528 55%,#060F1E 100%);
+  --lux-topline:#091528;
+}
+html[data-module="sim"] .ax-button--primary, html[data-module="sim"] .btn-primary {
+  background:linear-gradient(135deg,#3B82F0,#1F6FEB 60%,#1652C4);
+  box-shadow:0 2px 10px rgba(31,111,235,.35), inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="dark"][data-module="sim"] .ax-button--primary,
+html[data-theme="dark"][data-module="sim"] .btn-primary {
+  background:linear-gradient(135deg,#5FA1FF,#3B82F0 65%);
+  color:#04122B; box-shadow:0 4px 18px rgba(95,161,255,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="dark"][data-module="sim"] .ax-button--primary .ax-spinner,
+html[data-theme="dark"][data-module="sim"] .btn-primary .ax-spinner { border-color:rgba(4,18,43,.4); border-top-color:#04122B; }
+html[data-module="sim"] .af-unified-footer { background:var(--lux-footer-grad) !important; }
+html[data-module="sim"] .af-unified-footer::before { background:var(--lux-canvas); }
+html[data-module="sim"] .ax-boot-screen { background:#0A1730; }
+
+/* ---------------------------------------------------------------- REPAIR — saffron + petrol */
+html[data-module="repair"] {
+  --lux-canvas:#FAF3EB; --lux-surface:#FFFFFF; --lux-surface-2:#FBF5ED;
+  --lux-surface-3:#F4EADC; --lux-surface-4:#ECDDC8;
+  --lux-ink:#2B1A09; --lux-text:#382511; --lux-text-2:#5F4630;
+  --lux-muted:#7E6650; --lux-faint:#A68C74;
+  --lux-line:#EADDCB; --lux-line-2:#DECCB4; --lux-line-strong:#C2A98B;
+  --lux-accent:#E06A1B; --lux-accent-strong:#C4540D;
+  --lux-accent-soft:rgba(224,106,27,.11); --lux-accent-ink:#C4540D;
+  --lux-glass:rgba(255,255,255,.82); --lux-glass-strong:rgba(255,255,255,.93);
+  --lux-glow:0 0 0 1px rgba(224,106,27,.24), 0 8px 24px rgba(224,106,27,.18);
+  --lux-footer-grad:linear-gradient(180deg,#2C1A0B 0%,#221409 55%,#160D06 100%);
+  --lux-topline:#221409;
+}
+html[data-theme="dark"][data-module="repair"] {
+  --lux-canvas:#1B120A; --lux-surface:#241A10; --lux-surface-2:#2F2215;
+  --lux-surface-3:#3D2C1C; --lux-surface-4:#4D3925;
+  --lux-ink:#F9F1E8; --lux-text:#EFDFCE; --lux-text-2:#D4BDA3;
+  --lux-muted:#A08768; --lux-faint:#7A664F;
+  --lux-line:#372718; --lux-line-2:#4B3622; --lux-line-strong:#6E5236;
+  --lux-accent:#F59B4B; --lux-accent-strong:#FAB868;
+  --lux-accent-soft:rgba(245,155,75,.15); --lux-accent-ink:#FFCB8D;
+  --lux-glass:rgba(26,18,10,.76); --lux-glass-strong:rgba(30,21,12,.9);
+  --lux-gold:#E4C27E; --lux-gold-soft:rgba(228,194,126,.13);
+  --lux-glow:0 0 0 1px rgba(245,155,75,.3), 0 10px 30px rgba(245,155,75,.16);
+  --lux-footer-grad:linear-gradient(180deg,#291708 0%,#1F1207 55%,#140C05 100%);
+  --lux-topline:#1F1207;
+}
+html[data-module="repair"] .ax-button--primary, html[data-module="repair"] .btn-primary {
+  background:linear-gradient(135deg,#F08A3C,#E06A1B 60%,#C4540D);
+  box-shadow:0 2px 10px rgba(224,106,27,.35), inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="dark"][data-module="repair"] .ax-button--primary,
+html[data-theme="dark"][data-module="repair"] .btn-primary {
+  background:linear-gradient(135deg,#F59B4B,#F08A3C 65%);
+  color:#2B1305; box-shadow:0 4px 18px rgba(245,155,75,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="dark"][data-module="repair"] .ax-button--primary .ax-spinner,
+html[data-theme="dark"][data-module="repair"] .btn-primary .ax-spinner { border-color:rgba(43,19,5,.4); border-top-color:#2B1305; }
+html[data-module="repair"] .af-unified-footer { background:var(--lux-footer-grad) !important; }
+html[data-module="repair"] .af-unified-footer::before { background:var(--lux-canvas); }
+html[data-module="repair"] .ax-boot-screen { background:#221409; }
+
+/* ---------------------------------------------------------------- GLOBAL landing — reference palette */
+html[data-module="global"] {
+  --lux-canvas:#E7F0FA; --lux-accent:#0E9384; --lux-accent-strong:#0B7268;
+  --lux-footer-grad:linear-gradient(180deg,#0B2A52 0%,#081C36 55%,#061730 100%);
+  --lux-topline:#081C36;
+}
+html[data-theme="dark"][data-module="global"] {
+  --lux-canvas:#0B1A2D;
+  --lux-footer-grad:linear-gradient(180deg,#0B2A52 0%,#081C36 55%,#061730 100%);
+  --lux-topline:#081C36;
+}
+
+/* ---------------------------------------------------------------- module accents in shared chrome */
+html[data-module="store"] .af-public-module-switchbar__inner { border-color:#B9D8C6; }
+html[data-module="sim"] .af-public-module-switchbar__inner { border-color:#B4CCEC; }
+html[data-module="repair"] .af-public-module-switchbar__inner { border-color:#E3C9AC; }
+html[data-module="store"] .af-public-bottom-nav { border-top-color:#1E3D2C; background:rgba(8,27,17,.92); }
+html[data-module="sim"] .af-public-bottom-nav { border-top-color:#1C3050; background:rgba(8,17,32,.92); }
+html[data-module="repair"] .af-public-bottom-nav { border-top-color:#3D2C1C; background:rgba(27,18,10,.92); }
+
+/* Toast accent follows the module */
+html[data-module="store"] .ax-toast, html[data-module="store"] .toast { border-color:rgba(59,214,154,.25); }
+html[data-module="sim"] .ax-toast, html[data-module="sim"] .toast { border-color:rgba(95,161,255,.25); }
+html[data-module="repair"] .ax-toast, html[data-module="repair"] .toast { border-color:rgba(245,155,75,.28); }

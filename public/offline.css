@@ -1,0 +1,20 @@
+:root{
+  --c:#0A0A0B;--s:#111114;--s2:#16161B;--s3:#1C1C24;--ink:#FAFAFA;--text:#E4E4E8;--muted:#7A7A85;--faint:#54545E;--line:#232329;--accent:#C9A961;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:0;font-family:"Afshar Arabic","Noto Sans Arabic",system-ui,sans-serif;background:var(--c);color:var(--text);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.ax-offline{display:flex;flex-direction:column;align-items:center;gap:24px;max-width:440px;width:100%}
+.ax-offline__card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 32px;background:var(--s);border:1px solid var(--line);border-radius:16px;width:100%;text-align:center}
+.ax-offline__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--s2);color:var(--muted)}
+.ax-offline__eyebrow{font-family:"SF Mono",ui-monospace,Monaco,Consolas,monospace;font-size:10px;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:.14em}
+.ax-offline__card h1{font-size:22px;font-weight:700;color:var(--ink);margin:0;line-height:1.25}
+.ax-offline__card p{font-size:13px;color:var(--muted);margin:0;line-height:1.6;max-width:36ch}
+.ax-offline__cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--c);font-size:13px;font-weight:600;border:0;cursor:pointer;transition:transform .14s;font-family:inherit;margin-top:8px}
+.ax-offline__cta:hover{background:var(--text)}
+.ax-offline__cta:active{transform:scale(.97)}
+.ax-offline__link{font-family:"SF Mono",ui-monospace,Monaco,Consolas,monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.04em;margin-top:4px}
+.ax-offline__link:hover{color:var(--accent)}
+.ax-offline__brand{font-family:"SF Mono",ui-monospace,Monaco,Consolas,monospace;font-size:10px;color:var(--faint);letter-spacing:.14em;font-weight:500;text-transform:uppercase}
+/* Persian-first labels in the offline screen. */
+.ax-offline__eyebrow,.ax-offline__link,.ax-offline__brand { font-family:inherit; letter-spacing:0; text-transform:none; }
+.ax-offline__cta { font-family:inherit; }

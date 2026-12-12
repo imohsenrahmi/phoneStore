@@ -1,0 +1,391 @@
+/* ==========================================================================
+   AFSHAR LUX — UNIFIED DESIGN SYSTEM (2026 REWRITE)
+   One palette for every module: store · SIM · repair · landing · workspace.
+   Navy porcelain light theme, deep-ocean dark theme, teal accent, gold detail.
+   This file is imported LAST and re-skins every legacy token family below it.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   0. TOKENS
+   ------------------------------------------------------------------------ */
+:root {
+  /* Lux primitives */
+  --lux-navy-950:#060D18; --lux-navy-900:#0A1524; --lux-navy-850:#0F1D31;
+  --lux-navy-800:#15273F; --lux-navy-700:#1C324E; --lux-navy-600:#26425F;
+  --lux-teal-500:#0E9384; --lux-teal-400:#14B8A6; --lux-teal-300:#2CC8B8;
+  --lux-teal-200:#67E3D2; --lux-teal-100:#A9F0E4;
+  --lux-gold:#D4A853; --lux-gold-soft:rgba(212,168,83,.14);
+
+  /* Shared surface/ink (light) */
+  --lux-canvas:#EEF3F9; --lux-surface:#FFFFFF; --lux-surface-2:#F5F8FC;
+  --lux-surface-3:#EAF0F7; --lux-surface-4:#DFE9F3;
+  --lux-ink:#0B1B33; --lux-text:#13253D; --lux-text-2:#43597A;
+  --lux-muted:#5D7392; --lux-faint:#8CA0BB;
+  --lux-line:#DFE8F2; --lux-line-2:#CFDCEA; --lux-line-strong:#AFC3D9;
+  --lux-accent:#0E9384; --lux-accent-strong:#0B7268;
+  --lux-accent-soft:rgba(14,147,132,.11); --lux-accent-ink:#0B6B61;
+  --lux-glass:rgba(255,255,255,.78); --lux-glass-strong:rgba(255,255,255,.92);
+
+  /* Semantic */
+  --lux-success:#16A34A; --lux-warn:#D97706; --lux-danger:#DC2626; --lux-info:#0284C7;
+
+  /* Shadows */
+  --lux-shadow-xs:0 1px 2px rgba(10,26,48,.06);
+  --lux-shadow-sm:0 2px 10px rgba(10,26,48,.07);
+  --lux-shadow-md:0 10px 30px rgba(10,26,48,.10);
+  --lux-shadow-lg:0 24px 60px rgba(10,26,48,.14);
+  --lux-glow:0 0 0 1px rgba(14,147,132,.25), 0 8px 24px rgba(14,147,132,.18);
+
+  /* Geometry */
+  --lux-radius-xs:8px; --lux-radius-sm:12px; --lux-radius:16px;
+  --lux-radius-lg:22px; --lux-radius-xl:28px;
+
+  /* ---- Legacy family: ax-* (workspace + shared) ---- */
+  --ax-canvas:var(--lux-canvas); --ax-surface:var(--lux-surface);
+  --ax-surface-2:var(--lux-surface-2); --ax-surface-3:var(--lux-surface-3);
+  --ax-surface-4:var(--lux-surface-4);
+  --ax-ink:var(--lux-ink); --ax-text:var(--lux-text); --ax-text-2:var(--lux-text-2);
+  --ax-muted:var(--lux-muted); --ax-faint:var(--lux-faint);
+  --ax-line:var(--lux-line); --ax-line-2:var(--lux-line-2); --ax-line-strong:var(--lux-line-strong);
+  --ax-accent:var(--lux-accent); --ax-accent-strong:var(--lux-accent-strong);
+  --ax-accent-soft:var(--lux-accent-soft); --ax-accent-ink:var(--lux-accent-ink);
+  --ax-shadow-xs:var(--lux-shadow-xs); --ax-shadow-sm:var(--lux-shadow-sm);
+  --ax-shadow-md:var(--lux-shadow-md); --ax-shadow-lg:var(--lux-shadow-lg);
+  --ax-info:var(--lux-info); --ax-info-soft:rgba(2,132,199,.10);
+  --ax-success:var(--lux-success); --ax-success-soft:rgba(22,163,74,.10);
+  --ax-warning:var(--lux-warn); --ax-warning-soft:rgba(217,119,6,.10);
+  --ax-danger:var(--lux-danger); --ax-danger-soft:rgba(220,38,38,.10);
+
+  /* ---- Legacy family: public header/topline ---- */
+  --afshar-header-surface:var(--lux-glass-strong);
+  --afshar-header-line:var(--lux-line);
+  --afshar-header-ink:var(--lux-ink);
+  --afshar-header-muted:var(--lux-text-2);
+  --afshar-header-menu-bg:var(--lux-surface);
+  --afshar-header-icon-hover:var(--lux-surface-3);
+  --af-header-accent:var(--lux-accent);
+  --af-header-accent-dark:var(--lux-accent-strong);
+  --af-header-soft:var(--lux-accent-soft);
+  --af-header-highlight:var(--lux-gold);
+  --af-header-border:var(--lux-line-2);
+  --af-topline-bg:var(--lux-navy-900);
+
+  /* ---- Legacy family: store ---- */
+  --afshar-store-primary:var(--lux-accent);
+  --afshar-store-primary-hover:var(--lux-accent-strong);
+  --afshar-store-accent:var(--lux-gold);
+  --afshar-store-canvas:var(--lux-canvas);
+
+  /* ---- Legacy family: repair ---- */
+  --afshar-repair-primary:var(--lux-accent);
+  --afshar-repair-primary-hover:var(--lux-accent-strong);
+  --afshar-repair-accent-warm:var(--lux-gold);
+  --afshar-repair-accent:var(--lux-accent);
+  --afshar-repair-accent-dark:var(--lux-accent-strong);
+  --afshar-repair-soft:var(--lux-accent-soft);
+  --afshar-repair-highlight:var(--lux-gold);
+  --afshar-repair-canvas:var(--lux-canvas);
+  --afshar-repair-surface:var(--lux-surface);
+  --afshar-repair-ink:var(--lux-ink);
+  --afshar-repair-muted:var(--lux-muted);
+  --afshar-repair-line:var(--lux-line);
+  --repair-accent:var(--lux-accent); --repair-accent-dark:var(--lux-accent-strong);
+  --repair-soft:var(--lux-accent-soft); --repair-highlight:var(--lux-gold);
+  --repair-canvas:var(--lux-canvas); --repair-surface:var(--lux-surface);
+  --repair-ink:var(--lux-ink); --repair-muted:var(--lux-muted);
+  --repair-line:var(--lux-line);
+
+  /* ---- Legacy family: sim ---- */
+  --sim-blue:var(--lux-accent); --sim-blue-dark:var(--lux-accent-strong);
+  --sim-blue-soft:var(--lux-accent-soft); --sim-amber:var(--lux-gold);
+  --sim-amber-soft:var(--lux-gold-soft);
+  --sim-canvas:var(--lux-canvas); --sim-surface:var(--lux-surface);
+  --sim-line:var(--lux-line); --sim-ink:var(--lux-ink); --sim-muted:var(--lux-muted);
+
+  /* ---- Legacy misc (green/gold families from brand-refresh) ---- */
+  --green:var(--lux-accent); --green-dark:var(--lux-accent-strong); --green-soft:var(--lux-accent-soft);
+  --gold:var(--lux-gold); --gold-soft:var(--lux-gold-soft);
+  --primary:var(--lux-accent);
+  --service-accent:var(--lux-accent); --footer-accent:var(--lux-accent);
+  --module-accent:var(--lux-accent); --switch-accent:var(--lux-accent); --auth:var(--lux-accent);
+
+  /* ---- Late brand-refresh accent families (unified) ---- */
+  --af-store-accent:var(--lux-accent); --af-sim-accent:var(--lux-accent); --af-repair-accent:var(--lux-accent);
+  --af-repair-accent-dark:var(--lux-accent-strong); --af-repair-soft:var(--lux-accent-soft); --af-repair-highlight:var(--lux-gold);
+  --af-bottom-surface:var(--lux-navy-900); --af-bottom-accent:var(--lux-accent);
+  --active-module-accent:var(--lux-accent);
+  --request-accent:var(--lux-accent);
+}
+
+[data-theme="dark"] {
+  --lux-canvas:#0A1524; --lux-surface:#0F1D31; --lux-surface-2:#15273F;
+  --lux-surface-3:#1C324E; --lux-surface-4:#26425F;
+  --lux-ink:#F1F6FC; --lux-text:#DEE9F6; --lux-text-2:#B7C8DE;
+  --lux-muted:#8DA3BF; --lux-faint:#64798F;
+  --lux-line:#1E3049; --lux-line-2:#2A4160; --lux-line-strong:#3C587E;
+  --lux-accent:#2CC8B8; --lux-accent-strong:#67E3D2;
+  --lux-accent-soft:rgba(44,200,184,.14); --lux-accent-ink:#7CEADF;
+  --lux-glass:rgba(11,23,40,.72); --lux-glass-strong:rgba(12,25,43,.88);
+  --lux-gold:#DDBC74; --lux-gold-soft:rgba(221,188,116,.13);
+
+  --lux-success:#2FBF6B; --lux-warn:#E9A23B; --lux-danger:#F26D6D; --lux-info:#38BDF8;
+
+  --lux-shadow-xs:0 1px 2px rgba(2,8,18,.5);
+  --lux-shadow-sm:0 2px 12px rgba(2,8,18,.55);
+  --lux-shadow-md:0 12px 34px rgba(2,8,18,.6);
+  --lux-shadow-lg:0 28px 70px rgba(2,8,18,.65);
+  --lux-glow:0 0 0 1px rgba(44,200,184,.3), 0 10px 30px rgba(44,200,184,.16);
+
+  --ax-canvas:var(--lux-canvas); --ax-surface:var(--lux-surface);
+  --ax-surface-2:var(--lux-surface-2); --ax-surface-3:var(--lux-surface-3);
+  --ax-surface-4:var(--lux-surface-4);
+  --ax-ink:var(--lux-ink); --ax-text:var(--lux-text); --ax-text-2:var(--lux-text-2);
+  --ax-muted:var(--lux-muted); --ax-faint:var(--lux-faint);
+  --ax-line:var(--lux-line); --ax-line-2:var(--lux-line-2); --ax-line-strong:var(--lux-line-strong);
+  --ax-accent:var(--lux-accent); --ax-accent-strong:var(--lux-accent-strong);
+  --ax-accent-soft:var(--lux-accent-soft); --ax-accent-ink:var(--lux-accent-ink);
+  --ax-shadow-xs:var(--lux-shadow-xs); --ax-shadow-sm:var(--lux-shadow-sm);
+  --ax-shadow-md:var(--lux-shadow-md); --ax-shadow-lg:var(--lux-shadow-lg);
+  --ax-info:var(--lux-info); --ax-info-soft:rgba(56,189,248,.12);
+  --ax-success:var(--lux-success); --ax-success-soft:rgba(47,191,107,.12);
+  --ax-warning:var(--lux-warn); --ax-warning-soft:rgba(233,162,59,.12);
+  --ax-danger:var(--lux-danger); --ax-danger-soft:rgba(242,109,109,.12);
+
+  --afshar-header-surface:var(--lux-glass-strong);
+  --afshar-header-line:var(--lux-line);
+  --afshar-header-ink:var(--lux-ink);
+  --afshar-header-muted:var(--lux-text-2);
+  --afshar-header-menu-bg:#13253C;
+  --afshar-header-icon-hover:var(--lux-surface-2);
+  --af-header-accent:var(--lux-accent);
+  --af-header-accent-dark:var(--lux-accent-strong);
+  --af-header-soft:var(--lux-accent-soft);
+  --af-header-highlight:var(--lux-gold);
+  --af-header-border:var(--lux-line-2);
+  --af-topline-bg:#0C1A2E;
+
+  --afshar-store-primary:var(--lux-accent);
+  --afshar-store-primary-hover:var(--lux-accent-strong);
+  --afshar-store-accent:var(--lux-gold);
+  --afshar-store-canvas:var(--lux-canvas);
+
+  --afshar-repair-accent:var(--lux-accent);
+  --afshar-repair-accent-dark:var(--lux-accent-strong);
+  --afshar-repair-soft:var(--lux-accent-soft);
+  --afshar-repair-highlight:var(--lux-gold);
+  --afshar-repair-canvas:var(--lux-canvas);
+  --afshar-repair-surface:var(--lux-surface);
+  --afshar-repair-ink:var(--lux-ink);
+  --afshar-repair-muted:var(--lux-muted);
+  --afshar-repair-line:var(--lux-line);
+  --repair-accent:var(--lux-accent); --repair-accent-dark:var(--lux-accent-strong);
+  --repair-soft:var(--lux-accent-soft); --repair-highlight:var(--lux-gold);
+  --repair-canvas:var(--lux-canvas); --repair-surface:var(--lux-surface);
+  --repair-ink:var(--lux-ink); --repair-muted:var(--lux-muted);
+  --repair-line:var(--lux-line);
+
+  --sim-blue:var(--lux-accent); --sim-blue-dark:var(--lux-accent-strong);
+  --sim-blue-soft:var(--lux-accent-soft); --sim-amber:var(--lux-gold);
+  --sim-amber-soft:var(--lux-gold-soft);
+  --sim-canvas:var(--lux-canvas); --sim-surface:var(--lux-surface);
+  --sim-line:var(--lux-line); --sim-ink:var(--lux-ink); --sim-muted:var(--lux-muted);
+
+  --green:var(--lux-accent); --green-dark:var(--lux-accent-strong); --green-soft:var(--lux-accent-soft);
+  --gold:var(--lux-gold); --gold-soft:var(--lux-gold-soft);
+  --primary:var(--lux-accent);
+  --service-accent:var(--lux-accent); --footer-accent:var(--lux-accent);
+  --module-accent:var(--lux-accent); --switch-accent:var(--lux-accent); --auth:var(--lux-accent);
+
+  --af-store-accent:var(--lux-accent); --af-sim-accent:var(--lux-accent); --af-repair-accent:var(--lux-accent);
+  --af-repair-accent-dark:var(--lux-accent-strong); --af-repair-soft:var(--lux-accent-soft); --af-repair-highlight:var(--lux-gold);
+  --af-bottom-surface:var(--lux-navy-900); --af-bottom-accent:var(--lux-accent);
+  --active-module-accent:var(--lux-accent);
+  --request-accent:var(--lux-accent);
+}
+
+/* Unify per-module accent tokens (page + switchbar variants) */
+.af-module-page--store, .af-module-page--sim, .af-module-page--repair { --module-accent:var(--lux-accent); }
+html[data-theme="dark"] .af-module-page--store, html[data-theme="dark"] .af-module-page--sim, html[data-theme="dark"] .af-module-page--repair { --module-accent:var(--lux-accent); }
+
+/* Store app bare tokens → lux palette (light + dark) */
+.store-site {
+  --green:var(--lux-accent); --green-dark:var(--lux-accent-strong); --green-soft:var(--lux-accent-soft);
+  --gold:var(--lux-gold); --gold-soft:var(--lux-gold-soft);
+  --canvas:var(--lux-canvas); --surface:var(--lux-surface); --surface-2:var(--lux-surface-2);
+  --ink:var(--lux-ink); --text:var(--lux-text); --muted:var(--lux-muted); --line:var(--lux-line);
+  --danger:var(--lux-danger); --success:var(--lux-success);
+  --shadow:var(--lux-shadow-md); --shadow-soft:var(--lux-shadow-sm);
+}
+html[data-theme="dark"] .store-site {
+  --green:var(--lux-accent); --green-dark:var(--lux-accent-strong); --green-soft:var(--lux-accent-soft);
+  --gold:var(--lux-gold); --gold-soft:var(--lux-gold-soft);
+  --canvas:var(--lux-canvas); --surface:var(--lux-surface); --surface-2:var(--lux-surface-2);
+  --ink:var(--lux-ink); --text:var(--lux-text); --muted:var(--lux-muted); --line:var(--lux-line);
+  --danger:var(--lux-danger); --success:var(--lux-success);
+  --shadow:var(--lux-shadow-md); --shadow-soft:var(--lux-shadow-sm);
+}
+
+/* ------------------------------------------------------------------------
+   1. BASE & TYPOGRAPHY
+   ------------------------------------------------------------------------ */
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Afshar Arabic","Noto Sans Arabic",system-ui,sans-serif;
+  font-size:16px; line-height:1.85;
+  background:var(--lux-canvas); color:var(--lux-text);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5 { color:var(--lux-ink); line-height:1.55; font-weight:800; letter-spacing:0; }
+p { line-height:1.95; }
+a { color:var(--lux-accent-strong); }
+::selection { background:var(--lux-accent-soft); color:var(--lux-ink); }
+:focus-visible { outline:2px solid var(--lux-accent); outline-offset:2px; border-radius:4px; }
+
+/* Scrollbar */
+* { scrollbar-width:thin; scrollbar-color:var(--lux-line-strong) transparent; }
+*::-webkit-scrollbar { width:9px; height:9px; }
+*::-webkit-scrollbar-thumb { background:var(--lux-line-strong); border-radius:99px; border:2px solid transparent; background-clip:content-box; }
+*::-webkit-scrollbar-track { background:transparent; }
+
+/* Boot screen */
+.ax-boot-screen { background:var(--lux-navy-900); color:#EAF2FB; }
+.ax-boot-screen .ax-boot-logo { background:linear-gradient(135deg,var(--lux-teal-300),var(--lux-teal-500)); color:#04202B; box-shadow:0 10px 40px rgba(20,184,166,.4); }
+
+/* ------------------------------------------------------------------------
+   2. BUTTONS — one luxurious system
+   ------------------------------------------------------------------------ */
+.ax-button, .btn-primary, .btn-ghost, .outline-btn, .full-btn {
+  font-family:inherit; font-weight:700; letter-spacing:0;
+  border-radius:var(--lux-radius-sm);
+  transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s, border-color .18s, color .18s;
+}
+.ax-button--primary, .btn-primary {
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 60%,var(--lux-accent-strong));
+  color:#F4FFFD; border:0;
+  box-shadow:0 2px 10px rgba(14,147,132,.35), inset 0 1px 0 rgba(255,255,255,.22);
+}
+[data-theme="dark"] .ax-button--primary, [data-theme="dark"] .btn-primary {
+  background:linear-gradient(135deg,var(--lux-teal-300),var(--lux-teal-400) 65%);
+  color:#04231F; box-shadow:0 4px 18px rgba(44,200,184,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.ax-button--primary:hover, .btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 26px rgba(14,147,132,.42); }
+.ax-button--primary:active, .btn-primary:active { transform:translateY(0); }
+.ax-button:disabled, .btn-primary:disabled { opacity:.55; transform:none; cursor:not-allowed; box-shadow:none; }
+.ax-button--ghost, .btn-ghost, .outline-btn {
+  background:var(--lux-surface); color:var(--lux-accent-strong);
+  border:1px solid var(--lux-line-strong);
+}
+.ax-button--ghost:hover, .btn-ghost:hover, .outline-btn:hover { border-color:var(--lux-accent); background:var(--lux-accent-soft); }
+.ax-button--subtle { background:var(--lux-surface-2); color:var(--lux-text); border:1px solid var(--lux-line); }
+.ax-button--danger { background:var(--ax-danger-soft); color:var(--lux-danger); border:1px solid rgba(220,38,38,.3); }
+.ax-button--danger:hover { background:rgba(220,38,38,.16); }
+
+/* Loading spinner inside buttons */
+.ax-button .ax-spinner, .btn-primary .ax-spinner {
+  width:16px; height:16px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff;
+  animation:lux-spin .8s linear infinite;
+}
+[data-theme="dark"] .btn-primary .ax-spinner { border-color:rgba(4,35,31,.35); border-top-color:#04231F; }
+@keyframes lux-spin { to { transform:rotate(360deg); } }
+
+/* ------------------------------------------------------------------------
+   3. FORMS — unified fields with luxury focus
+   ------------------------------------------------------------------------ */
+.ax-field, .af-field { display:flex; flex-direction:column; gap:8px; }
+.ax-field > label, .af-field > label, .form-label, .check-label {
+  font-size:13.5px; font-weight:700; color:var(--lux-text-2); letter-spacing:0;
+}
+.ax-input, .af-input, .ax-field input, .ax-field select, .ax-field textarea,
+.af-field input, .af-field select, .af-field textarea,
+.checkout-form input, .checkout-form select, .checkout-form textarea,
+.adjust-inputs input, .form-control, input[type="text"], input[type="search"],
+input[type="email"], input[type="password"], input[type="tel"], input[type="number"],
+input[type="date"], select, textarea {
+  background:var(--lux-surface); color:var(--lux-text);
+  border:1.5px solid var(--lux-line-2); border-radius:var(--lux-radius-sm);
+  padding:11px 14px; font-size:14.5px; font-family:inherit; line-height:1.8;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+  min-height:44px;
+}
+.ax-input::placeholder, .af-input::placeholder, input::placeholder, textarea::placeholder { color:var(--lux-faint); }
+.ax-input:hover, .af-input:hover, .ax-field input:hover, .af-field input:hover,
+.checkout-form input:hover, .form-control:hover { border-color:var(--lux-line-strong); }
+.ax-input:focus, .af-input:focus, .ax-field input:focus, .ax-field select:focus, .ax-field textarea:focus,
+.af-field input:focus, .af-field select:focus, .af-field textarea:focus,
+.checkout-form input:focus, .form-control:focus, input:focus, select:focus, textarea:focus {
+  outline:none; border-color:var(--lux-accent);
+  box-shadow:0 0 0 4px var(--lux-accent-soft); background:var(--lux-surface);
+}
+input:disabled, select:disabled, textarea:disabled, .ax-input:disabled, .af-input:disabled {
+  background:var(--lux-surface-2); color:var(--lux-faint); cursor:not-allowed; border-style:dashed;
+}
+input:user-invalid, textarea:user-invalid, select:user-invalid,
+.ax-input[aria-invalid="true"], .af-input[aria-invalid="true"] { border-color:var(--lux-danger); box-shadow:0 0 0 4px rgba(220,38,38,.10); }
+textarea { min-height:110px; resize:vertical; }
+select { cursor:pointer; }
+.ax-field-error, .af-field-error, .field-error { color:var(--lux-danger); font-size:12.5px; font-weight:600; }
+.ax-field-hint, .af-field-hint { color:var(--lux-faint); font-size:12.5px; }
+
+/* Checkboxes & radios */
+input[type="checkbox"], input[type="radio"] { accent-color:var(--lux-accent); width:17px; height:17px; cursor:pointer; }
+
+/* ------------------------------------------------------------------------
+   4. CARDS · PANELS · TABLES · CHIPS · TOASTS
+   ------------------------------------------------------------------------ */
+.ax-panel, .admin-panel, .cart-summary, .store-site .summary-card {
+  background:var(--lux-surface); border:1px solid var(--lux-line);
+  border-radius:var(--lux-radius); box-shadow:var(--lux-shadow-sm);
+}
+.ax-panel--pad, .admin-panel { padding:22px; }
+
+table { border-collapse:collapse; }
+.ax-table th, table th {
+  background:var(--lux-surface-2); color:var(--lux-text-2);
+  font-size:12.5px; font-weight:700; letter-spacing:0;
+  padding:11px 14px; border-bottom:1px solid var(--lux-line);
+}
+.ax-table td, table td { padding:12px 14px; border-bottom:1px solid var(--lux-line); color:var(--lux-text); font-size:14px; }
+.ax-table tbody tr:hover td, table tbody tr:hover td { background:var(--lux-surface-2); }
+
+.ax-chip, .chip, .ax-filter-chip {
+  background:var(--lux-surface-2); color:var(--lux-text-2);
+  border:1px solid var(--lux-line); border-radius:99px;
+  font-size:12.5px; font-weight:700; padding:6px 14px;
+  transition:all .16s;
+}
+.ax-filter-chip.ax-is-active, .chip.ax-is-active { background:var(--lux-accent); color:#F4FFFD; border-color:var(--lux-accent); }
+[data-theme="dark"] .ax-filter-chip.ax-is-active, [data-theme="dark"] .chip.ax-is-active { color:#04231F; }
+
+.ax-status-badge, .status-badge, .ax-badge {
+  border-radius:99px; font-size:11.5px; font-weight:800; padding:4px 11px; letter-spacing:0;
+}
+.ax-badge--success { background:var(--ax-success-soft); color:var(--lux-success); }
+.ax-badge--warning { background:var(--ax-warning-soft); color:var(--lux-warn); }
+.ax-badge--danger { background:var(--ax-danger-soft); color:var(--lux-danger); }
+.ax-badge--info { background:var(--ax-info-soft); color:var(--lux-info); }
+
+.ax-toast, .toast {
+  background:var(--lux-navy-800); color:#EAF2FB; border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--lux-radius-sm); box-shadow:var(--lux-shadow-lg);
+}
+[data-theme="light"] .ax-toast, [data-theme="light"] .toast {
+  background:#12253C; color:#EAF2FB;
+}
+
+/* Modals / sheets */
+.ax-modal, .admin-modal, .sheet {
+  background:var(--lux-surface); border:1px solid var(--lux-line);
+  border-radius:var(--lux-radius-lg); box-shadow:var(--lux-shadow-lg);
+}
+.ax-modal-backdrop, .sheet-backdrop, .admin-backdrop { background:rgba(6,13,24,.62); backdrop-filter:blur(6px); }
+[data-theme="dark"] .ax-modal-backdrop, [data-theme="dark"] .sheet-backdrop, [data-theme="dark"] .admin-backdrop { background:rgba(2,8,18,.72); }
+
+/* Empty states & skeletons */
+.ax-empty, .empty-state { color:var(--lux-muted); }
+.ax-skeleton, .skeleton { background:linear-gradient(90deg,var(--lux-surface-2) 25%,var(--lux-surface-3) 50%,var(--lux-surface-2) 75%); background-size:200% 100%; animation:lux-shimmer 1.4s infinite; border-radius:var(--lux-radius-xs); }
+@keyframes lux-shimmer { to { background-position:-200% 0; } }
+
+/* Scroll reveal (observer targets [data-reveal]) */
+[data-reveal] { opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+[data-reveal].is-visible { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity:1; transform:none; transition:none; } }

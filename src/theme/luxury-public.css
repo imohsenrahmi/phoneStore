@@ -1,0 +1,571 @@
+/* ==========================================================================
+   AFSHAR LUX — PUBLIC SURFACES
+   Floating glass header · wave footer · module switchbar · mobile nav.
+   Applies to every public variant (home / store / sim / repair).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   1. HEADER — floating glass pill
+   ------------------------------------------------------------------------ */
+.af-public-header {
+  position: sticky; top: 0; z-index: 120;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.af-public-container { width:min(1280px, calc(100% - 32px)); max-width:1280px; margin-inline:auto; }
+.af-public-header__inner {
+  display:flex; align-items:center; gap:18px;
+  width:100%; max-width:none; margin:14px auto 0;
+  padding:10px 20px !important;
+  background:var(--lux-glass-strong) !important;
+  border:1px solid var(--lux-line) !important;
+  border-radius:18px;
+  box-shadow:var(--lux-shadow-sm);
+  backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  transition:box-shadow .25s ease, transform .25s ease, background .25s ease;
+}
+.af-public-header.is-scrolled .af-public-header__inner { box-shadow:var(--lux-shadow-md); }
+.af-public-header.is-scrolled .af-public-header__inner { margin-top:8px; }
+
+/* Brand */
+.af-public-brand { display:flex; align-items:center; gap:11px; text-decoration:none; }
+.af-public-brand img { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 4px 12px rgba(14,147,132,.28)); }
+.af-public-brand b { display:block; font-size:15.5px; font-weight:800; color:var(--lux-ink) !important; line-height:1.5; }
+.af-public-brand small { display:block; font-size:11px; font-weight:600; color:var(--lux-muted) !important; }
+
+/* Nav */
+.af-public-nav { display:flex; align-items:center; gap:2px; margin-inline:auto; }
+.af-public-nav a::after { content:none !important; }
+.af-public-nav a, .af-public-nav .af-public-nav-dropdown > button {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:8px 14px !important; border-radius:11px !important;
+  font-size:13.5px !important; font-weight:700 !important; text-decoration:none;
+  color:var(--lux-text-2) !important;
+  transition:color .16s, background .16s;
+}
+.af-public-nav a:hover, .af-public-nav .af-public-nav-dropdown > button:hover { color:var(--lux-ink) !important; background:var(--lux-surface-3); }
+.af-public-nav a.active { color:var(--lux-accent-strong) !important; background:var(--lux-accent-soft); }
+.af-public-nav-dropdown { position:relative; }
+.af-public-nav-dropdown__menu {
+  position:absolute; top:calc(100% + 10px); inset-inline-start:0; min-width:210px; z-index:50;
+  background:var(--afshar-header-menu-bg);
+  border:1px solid var(--lux-line); border-radius:var(--lux-radius-sm);
+  box-shadow:var(--lux-shadow-md); padding:8px;
+  display:flex; flex-direction:column; gap:2px;
+  opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.af-public-nav-dropdown:hover .af-public-nav-dropdown__menu,
+.af-public-nav-dropdown:focus-within .af-public-nav-dropdown__menu { opacity:1; transform:none; pointer-events:auto; }
+.af-public-nav-dropdown__menu a { padding:9px 13px; font-size:13px; border-radius:9px; color:var(--lux-text-2) !important; }
+.af-public-nav-dropdown__menu a:hover { background:var(--lux-accent-soft); color:var(--lux-accent-strong) !important; }
+.af-public-nav-dropdown__caption { font-size:10.5px; font-weight:800; color:var(--lux-faint) !important; padding:8px 13px 3px; }
+
+/* Actions */
+.af-public-actions { display:flex; align-items:center; gap:9px; }
+.af-global-header-search {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:9px 16px; border-radius:12px; text-decoration:none;
+  background:var(--lux-surface-2); border:1px solid var(--lux-line);
+  color:var(--lux-faint) !important; font-size:13px; font-weight:600;
+  min-width:210px; transition:border-color .16s, background .16s;
+}
+.af-global-header-search:hover { border-color:var(--lux-accent); color:var(--lux-muted) !important; }
+.af-global-header-icon, .af-public-icon-link {
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  width:40px; height:40px; border-radius:12px;
+  background:var(--lux-surface-2); border:1px solid var(--lux-line);
+  color:var(--lux-text-2) !important; text-decoration:none;
+  transition:border-color .16s, color .16s, background .16s, transform .16s;
+}
+.af-public-icon-link { width:auto; padding-inline:14px; }
+.af-global-header-icon:hover, .af-public-icon-link:hover {
+  border-color:var(--lux-accent); color:var(--lux-accent-strong) !important; background:var(--lux-accent-soft); transform:translateY(-1px);
+}
+.af-global-header-cart b {
+  position:absolute; top:-6px; inset-inline-end:-6px;
+  min-width:19px; height:19px; padding-inline:4px; border-radius:99px;
+  background:var(--lux-accent); color:#F4FFFD; font-size:10px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 3px 10px rgba(14,147,132,.4);
+}
+[data-theme="dark"] .af-global-header-cart b { color:#04231F; }
+.af-public-theme-toggle {
+  width:40px; height:40px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--lux-surface-2); border:1px solid var(--lux-line); color:var(--lux-text-2);
+  cursor:pointer; transition:all .16s;
+}
+.af-public-theme-toggle:hover { border-color:var(--lux-accent); color:var(--lux-accent-strong); background:var(--lux-accent-soft); transform:rotate(12deg); }
+.af-public-primary-action {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 18px; border-radius:12px; text-decoration:none;
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 65%);
+  color:#F4FFFD !important; font-size:13.5px; font-weight:800;
+  box-shadow:0 3px 14px rgba(14,147,132,.35), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .16s, box-shadow .16s;
+}
+[data-theme="dark"] .af-public-primary-action { color:#04231F !important; background:linear-gradient(135deg,var(--lux-teal-300),var(--lux-teal-400) 70%); }
+.af-public-primary-action:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(14,147,132,.45); }
+.af-public-primary-action b {
+  background:rgba(255,255,255,.24); border-radius:99px; padding:1px 8px; font-size:11px;
+}
+[data-theme="dark"] .af-public-primary-action b { background:rgba(4,35,31,.16); }
+.af-public-menu-toggle { display:none; }
+
+/* Mobile menu panel */
+.af-public-mobile-menu { display:none; }
+@media (max-width: 1024px) {
+  .af-public-nav { display:none; }
+  .af-public-menu-toggle {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:12px; flex:0 0 auto;
+    background:var(--lux-surface-2); border:1px solid var(--lux-line); color:var(--lux-text-2);
+  }
+  .af-public-mobile-menu.is-open {
+    display:block; position:absolute; inset-inline:0; top:calc(100% + 8px); z-index:90;
+  }
+  .af-public-mobile-menu.is-open > nav {
+    display:flex; flex-direction:column; gap:2px;
+    width:min(1280px, calc(100% - 32px)); margin-inline:auto;
+    background:var(--afshar-header-menu-bg); border:1px solid var(--lux-line);
+    border-radius:var(--lux-radius); box-shadow:var(--lux-shadow-lg);
+    padding:12px; backdrop-filter:blur(22px);
+  }
+  .af-public-mobile-menu a, .af-public-mobile-menu button {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; border-radius:10px; border:0; background:transparent;
+    font-size:14px; font-weight:700; color:var(--lux-text-2); text-decoration:none; cursor:pointer;
+    font-family:inherit; text-align:start;
+  }
+  .af-public-mobile-menu a:hover, .af-public-mobile-menu button:hover { background:var(--lux-accent-soft); color:var(--lux-accent-strong); }
+}
+
+/* ------------------------------------------------------------------------
+   2. MODULE SWITCHBAR — slim glass strip under header
+   ------------------------------------------------------------------------ */
+.af-public-module-switchbar { background:transparent; border:0; padding-block:10px 2px; }
+.af-public-module-switchbar__inner {
+  display:flex; align-items:stretch; justify-content:center; gap:6px;
+  width:min(720px, calc(100% - 32px)); margin-inline:auto;
+  background:var(--lux-glass-strong); border:1px solid var(--lux-line);
+  border-radius:16px; padding:6px; box-shadow:var(--lux-shadow-xs);
+  backdrop-filter:blur(18px);
+}
+.af-public-module-switchbar__inner a {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:9px;
+  padding:9px 12px; border-radius:11px; text-decoration:none;
+  color:var(--lux-muted) !important; transition:all .16s;
+}
+.af-public-module-switchbar__inner a span { font-size:13px; font-weight:800; }
+.af-public-module-switchbar__inner a small { font-size:10.5px; color:var(--lux-faint); font-weight:600; }
+.af-public-module-switchbar__inner a:hover { background:var(--lux-surface-3); color:var(--lux-text-2) !important; }
+.af-public-module-switchbar__inner a.is-active { background:var(--lux-accent-soft); color:var(--lux-accent-strong) !important; }
+
+/* ------------------------------------------------------------------------
+   3. FOOTER — navy with wave
+   ------------------------------------------------------------------------ */
+.af-unified-footer {
+  position:relative; margin-top:72px;
+  background:linear-gradient(180deg,#0E2137 0%,var(--lux-navy-900) 55%,var(--lux-navy-950) 100%) !important;
+  color:#B9CBDF; padding:64px 0 0;
+  border:0 !important;
+}
+.af-unified-footer::before {
+  content:""; position:absolute; inset-inline:0; top:-58px; height:59px;
+  background:var(--lux-canvas);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,34 C180,6 420,0 720,14 C1020,28 1260,44 1440,22 L1440,60 Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 L0,34 C180,6 420,0 720,14 C1020,28 1260,44 1440,22 L1440,60 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+}
+.af-unified-footer__main {
+  display:grid; grid-template-columns:1.35fr 1fr 1fr 1fr; gap:34px;
+  width:min(1280px, calc(100% - 48px)); margin-inline:auto; padding-bottom:40px;
+}
+.af-unified-footer__brand--home { display:flex; flex-direction:column; gap:16px; align-items:flex-start; }
+.af-unified-footer__main--home { grid-template-columns:1.3fr .95fr .95fr .95fr .95fr; }
+@media (max-width:1120px) { .af-unified-footer__main--home { grid-template-columns:1fr 1fr; } }
+@media (max-width:1120px) { .af-unified-footer__brand--home { grid-column:1 / -1; } }
+.af-unified-footer__brand--home .af-unified-footer__social { margin-top:6px; }
+.af-unified-footer__brand b { display:block; color:#F2F7FD; font-size:16.5px; font-weight:800; }
+.af-unified-footer__brand small { color:#7E96B3; font-size:11.5px; }
+.af-unified-footer__brand p { color:#9FB4CC; font-size:13px; line-height:2.05; margin-top:12px; max-width:36ch; }
+.af-unified-footer__logo { display:inline-flex; margin-bottom:14px; }
+.af-unified-footer__logo img { width:52px; height:52px; object-fit:contain; filter:drop-shadow(0 6px 18px rgba(44,200,184,.35)); }
+.af-unified-footer__promise {
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+  background:rgba(44,200,184,.09); border:1px solid rgba(44,200,184,.22);
+  color:#7CEADF; font-size:12px; font-weight:700; padding:8px 14px; border-radius:11px;
+}
+.af-unified-footer__column { display:flex; flex-direction:column; gap:10px; }
+.af-unified-footer__column-title {
+  display:inline-flex; align-items:center; gap:8px;
+  color:#F2F7FD; font-size:13.5px; font-weight:800; margin-bottom:4px;
+}
+.af-unified-footer__column-title svg { color:var(--lux-gold); }
+.af-unified-footer__column a, .af-unified-footer__contact-link {
+  display:inline-flex; align-items:center; gap:8px;
+  color:#9FB4CC !important; font-size:13px; text-decoration:none; transition:color .16s, transform .16s;
+}
+.af-unified-footer__column a:hover, .af-unified-footer__contact-link:hover { color:#7CEADF !important; transform:translateX(-3px); }
+.af-unified-footer__column a svg { color:#54718F; }
+.af-unified-footer__contact { display:flex; flex-direction:column; gap:10px; }
+.af-unified-footer__contact > b { color:#F2F7FD; font-size:13.5px; font-weight:800; margin-bottom:4px; }
+.af-unified-footer__contact > span { display:inline-flex; align-items:center; gap:8px; color:#9FB4CC; font-size:13px; }
+.af-unified-footer__contact > span svg { color:#54718F; }
+.af-unified-footer__contact a { color:#7CEADF !important; font-weight:700; text-decoration:none; }
+.af-unified-footer__social { display:flex; flex-direction:column; gap:12px; }
+.af-unified-footer__social > b { color:#F2F7FD; font-size:13px; font-weight:800; }
+.af-unified-footer__social > div { display:flex; gap:10px; }
+.af-unified-footer__social > div > span {
+  width:42px; height:42px; border-radius:13px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10);
+  color:#B9CBDF; transition:all .16s;
+}
+.af-unified-footer__social > div > span:hover { background:rgba(44,200,184,.14); border-color:rgba(44,200,184,.35); color:#7CEADF; transform:translateY(-2px); }
+.af-unified-footer__bottom {
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  width:min(1280px, calc(100% - 48px)); margin-inline:auto; padding:18px 0 26px;
+  color:#7E96B3; font-size:12.5px;
+}
+.af-unified-footer__bottom a { color:#9FB4CC !important; text-decoration:none; display:inline-flex; gap:6px; align-items:center; }
+.af-unified-footer__bottom a:hover { color:#7CEADF !important; }
+@media (max-width: 980px) {
+  .af-unified-footer__main { grid-template-columns:1fr 1fr; gap:26px; }
+}
+@media (max-width: 620px) {
+  .af-unified-footer__main { grid-template-columns:1fr; }
+  .af-unified-footer { padding-top:48px; margin-top:52px; }
+}
+
+/* ------------------------------------------------------------------------
+   4. BOTTOM NAV (mobile)
+   ------------------------------------------------------------------------ */
+.af-public-bottom-nav {
+  position:fixed; bottom:0; inset-inline:0; z-index:110;
+  display:flex; justify-content:space-around;
+  background:var(--lux-glass-strong);
+  border-top:1px solid var(--lux-line);
+  backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.af-public-bottom-nav__item {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:7px 4px; border-radius:12px; text-decoration:none;
+  color:var(--lux-faint) !important; font-size:10px; font-weight:700;
+  transition:color .16s, background .16s;
+}
+.af-public-bottom-nav__item.is-active { color:var(--lux-accent-strong) !important; background:var(--lux-accent-soft); }
+@media (min-width: 1025px) { .af-public-bottom-nav { display:none; } }
+
+/* ------------------------------------------------------------------------
+   5. MAIN CONTENT CANVAS
+   ------------------------------------------------------------------------ */
+.ax-public-content { min-height:60vh; padding-bottom:40px; }
+.ax-public-app { background:var(--lux-canvas); color:var(--lux-text); }
+
+/* PWA install prompt */
+.af-pwa-prompt, .ax-pwa-prompt {
+  background:var(--lux-navy-800) !important; color:#EAF2FB !important;
+  border:1px solid rgba(255,255,255,.1) !important;
+  border-radius:var(--lux-radius) !important; box-shadow:var(--lux-shadow-lg) !important;
+}
+.af-pwa-prompt button, .ax-pwa-prompt button { border-radius:10px; }
+
+/* ------------------------------------------------------------------------
+   6. HARD OVERRIDES — beat late legacy hardcodes, one brand everywhere
+   ------------------------------------------------------------------------ */
+/* Primary action: teal gradient on every variant */
+.af-public-header .af-public-primary-action,
+.af-public-header--store .af-public-primary-action,
+.af-public-header--sim .af-public-primary-action,
+.af-public-header--repair .af-public-primary-action,
+.af-public-header--store .af-public-primary-action:visited,
+.af-public-header--repair .af-public-primary-action:visited,
+.af-public-header--sim .af-public-primary-action:visited {
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 65%) !important;
+  border-color:transparent !important;
+  color:#F4FFFD !important;
+  box-shadow:0 3px 14px rgba(14,147,132,.35), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  font-size:13px !important;
+}
+html[data-theme="dark"] .af-public-header .af-public-primary-action {
+  background:linear-gradient(135deg,var(--lux-teal-300),var(--lux-teal-400) 70%) !important;
+  color:#04231F !important;
+}
+.af-public-header .af-public-primary-action:hover { filter:brightness(1.06); transform:translateY(-1px); }
+.af-public-header .af-public-primary-action b { background:rgba(255,255,255,.22) !important; color:inherit !important; }
+html[data-theme="dark"] .af-public-header .af-public-primary-action b { background:rgba(4,35,31,.16) !important; }
+
+/* Storefront cart + hero buttons unified */
+.store-site .cart-button, html[data-theme="dark"] .store-site .cart-button,
+.store-site .hero-actions .btn-primary, html[data-theme="dark"] .store-site .hero-actions .btn-primary {
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 65%) !important;
+  border-color:transparent !important;
+  color:#F4FFFD !important;
+  box-shadow:0 3px 14px rgba(14,147,132,.32) !important;
+}
+.store-site .cart-button:hover, .store-site .hero-actions .btn-primary:hover { filter:brightness(1.06); }
+.store-site .cart-button b { background:rgba(255,255,255,.22) !important; color:inherit !important; }
+.store-site .quick-add:not(:disabled), html[data-theme="dark"] .store-site .quick-add:not(:disabled) { color:var(--lux-accent-strong); }
+.store-site .quick-add.added, html[data-theme="dark"] .store-site .quick-add.added { background:var(--lux-accent) !important; color:#F4FFFD !important; }
+
+/* Switchbar accents (per-module nth-child rules) → one teal */
+.af-public-module-switchbar__inner a:nth-child(1),
+.af-public-module-switchbar__inner a:nth-child(2),
+.af-public-module-switchbar__inner a:nth-child(3) { --switch-accent:var(--lux-accent); }
+.af-public-module-switchbar__inner a.is-active svg { color:var(--lux-accent-strong) !important; }
+
+/* Footer: one navy surface for all variants */
+.af-unified-footer--store, .af-unified-footer--sim, .af-unified-footer--repair, .af-unified-footer--global {
+  background:linear-gradient(180deg,#0E2137 0%,var(--lux-navy-900) 55%,var(--lux-navy-950) 100%) !important;
+}
+
+/* Store eyebrow + text links */
+.store-site .eyebrow { color:var(--lux-accent-ink) !important; }
+.store-site .eyebrow:before { background:var(--lux-accent) !important; }
+.store-site .text-link, .store-site .table-link, .store-site .panel-heading>a { color:var(--lux-accent-strong) !important; }
+.store-site .filter-pills button.active { background:var(--lux-accent) !important; border-color:var(--lux-accent) !important; color:#F4FFFD !important; }
+html[data-theme="dark"] .store-site .filter-pills button.active { color:#04231F !important; }
+.store-site .btn-ghost, html[data-theme="dark"] .store-site .btn-ghost { color:var(--lux-accent-strong); border-color:var(--lux-line-strong); }
+.store-site .btn-light { background:var(--lux-accent-soft); color:var(--lux-accent-ink); }
+
+/* Store canvas + admin shell surfaces */
+.store-site { background:var(--lux-canvas) !important; color:var(--lux-text); }
+html[data-theme="dark"] .store-site { background:var(--lux-canvas) !important; color:var(--lux-text); }
+.store-site .admin-shell { background:var(--lux-canvas) !important; }
+.store-site .admin-sidebar { background:linear-gradient(180deg,#12253C,var(--lux-navy-900)) !important; }
+.store-site .admin-nav-link.active { background:var(--lux-navy-700) !important; color:#fff !important; box-shadow:inset -3px 0 0 var(--lux-teal-300) !important; }
+.store-site .admin-topbar { background:color-mix(in srgb, var(--lux-surface) 88%, transparent) !important; border-bottom-color:var(--lux-line) !important; }
+html[data-theme="dark"] .store-site .admin-topbar { background:color-mix(in srgb, var(--lux-surface) 82%, transparent) !important; }
+.store-site .admin-topbar h1 { color:var(--lux-ink) !important; }
+.store-site th { background:var(--lux-surface-2) !important; color:var(--lux-text-2) !important; }
+.store-site td { color:var(--lux-text) !important; border-bottom-color:var(--lux-line) !important; }
+html[data-theme="dark"] .store-site .stat-box, html[data-theme="dark"] .store-site .admin-modal { background:var(--lux-surface) !important; border-color:var(--lux-line) !important; }
+.store-site .admin-modal { background:var(--lux-surface) !important; }
+.store-site .table-action-btn { background:var(--lux-surface-2) !important; color:var(--lux-accent-strong) !important; border-color:var(--lux-line) !important; }
+.store-site .table-action-btn:hover { background:var(--lux-accent) !important; color:#F4FFFD !important; }
+html[data-theme="dark"] .store-site .table-action-btn:hover { color:#04231F !important; }
+.store-site .admin-search { background:var(--lux-surface) !important; border-color:var(--lux-line) !important; }
+.store-site .admin-login-page { background:radial-gradient(ellipse at top left, var(--lux-surface-3) 0%, var(--lux-canvas) 55%) !important; }
+.store-site .admin-login-card { background:var(--lux-surface) !important; border-color:var(--lux-line) !important; }
+
+/* Focus ring */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline:2px solid var(--lux-accent) !important; outline-offset:2px; }
+
+/* ------------------------------------------------------------------------
+   7. DARK-SURFACE OVERRIDES — navy ocean replaces legacy green/olive darks
+   ------------------------------------------------------------------------ */
+/* Repair home */
+html[data-theme="dark"] .repair-home {
+  --repair-accent:var(--lux-accent); --repair-accent-dark:var(--lux-accent-strong);
+  --repair-soft:var(--lux-accent-soft); --repair-highlight:var(--lux-gold);
+  --repair-canvas:var(--lux-canvas); --repair-surface:var(--lux-surface);
+  --repair-ink:var(--lux-ink); --repair-muted:var(--lux-muted); --repair-line:var(--lux-line);
+  background:var(--lux-canvas) !important; color:var(--lux-text) !important;
+}
+html[data-theme="dark"] .afshar-repair-canvas { background:var(--lux-canvas) !important; }
+html[data-theme="dark"] .precision-app { background:var(--lux-canvas); color:var(--lux-text); }
+html[data-theme="dark"] .ax-public-content { background:transparent !important; }
+/* SIM site */
+html[data-theme="dark"] .sim-site {
+  --sim-blue:var(--lux-accent); --sim-blue-dark:var(--lux-accent-strong);
+  --sim-blue-soft:var(--lux-accent-soft); --sim-amber:var(--lux-gold); --sim-amber-soft:var(--lux-gold-soft);
+  --sim-canvas:var(--lux-canvas); --sim-surface:var(--lux-surface);
+  --sim-line:var(--lux-line); --sim-ink:var(--lux-ink); --sim-muted:var(--lux-muted);
+  background:var(--lux-canvas) !important; color:var(--lux-text) !important;
+}
+/* Repair accents in light theme too */
+.precision-app .repair-home, .ax-public-app--repair {
+  --repair-accent:var(--lux-accent); --repair-accent-dark:var(--lux-accent-strong);
+  --repair-soft:var(--lux-accent-soft); --repair-highlight:var(--lux-gold);
+}
+/* Header dark glass */
+html[data-theme="dark"] .af-public-header { background:transparent !important; border-color:transparent !important; }
+html[data-theme="dark"] .af-public-header .af-public-header__inner {
+  background:var(--lux-glass-strong) !important;
+  border-color:var(--lux-line) !important;
+  box-shadow:var(--lux-shadow-sm);
+}
+html[data-theme="dark"] .af-public-header.is-scrolled .af-public-header__inner { box-shadow:var(--lux-shadow-md); }
+/* Switchbar + bottom nav dark glass */
+html[data-theme="dark"] .af-public-module-switchbar { background:transparent !important; border-color:transparent !important; }
+html[data-theme="dark"] .af-public-module-switchbar__inner {
+  background:var(--lux-glass-strong) !important; border-color:var(--lux-line) !important;
+}
+html[data-theme="dark"] .af-public-module-switchbar__inner a { color:var(--lux-text-2) !important; }
+html[data-theme="dark"] .af-public-module-switchbar__inner a small { color:var(--lux-faint) !important; }
+html[data-theme="dark"] .af-public-module-switchbar__inner a.is-active { color:var(--lux-accent-strong) !important; background:var(--lux-accent-soft) !important; }
+html[data-theme="dark"] .af-public-bottom-nav {
+  background:var(--lux-glass-strong) !important; border-top-color:var(--lux-line) !important;
+}
+html[data-theme="dark"] .af-public-bottom-nav__item { color:var(--lux-faint) !important; }
+html[data-theme="dark"] .af-public-bottom-nav__item.is-active { color:var(--lux-accent-strong) !important; background:var(--lux-accent-soft); }
+/* Toline */
+html[data-theme="dark"] .af-public-topline { background:var(--af-topline-bg) !important; }
+.af-public-topline { background:var(--af-topline-bg) !important; color:#C9D7E8 !important; border:0 !important; }
+.af-public-topline__inner svg { color:var(--lux-gold) !important; }
+/* Mobile menu dark */
+html[data-theme="dark"] .af-public-mobile-menu.is-open > nav { background:var(--afshar-header-menu-bg) !important; border-color:var(--lux-line) !important; }
+/* Page hero (store/sim/repair inner pages) */
+.page-hero {
+  background:
+    radial-gradient(120% 170% at 90% -20%, rgba(44,200,184,.16) 0%, transparent 50%),
+    linear-gradient(148deg,#12273F 0%,#0C1B2E 55%,#0A1524 100%) !important;
+  color:#DFE9F5 !important; border-radius:var(--lux-radius-lg); overflow:hidden;
+  border:1px solid rgba(255,255,255,.06); box-shadow:var(--lux-shadow-sm);
+  margin-top:6px;
+}
+.page-hero .eyebrow { color:var(--lux-gold) !important; }
+.page-hero .eyebrow:before { background:var(--lux-gold) !important; }
+.page-hero h1 { color:#F4F9FF !important; }
+.page-hero p { color:#9FB4CC !important; }
+/* SIM hero band */
+.sim-site .sim-catalog-section, .sim-site .sim-catalog-heading { color:var(--lux-text); }
+
+/* ------------------------------------------------------------------------
+   8. REPAIR IDENTITY — copper/petrol scopes unified to lux
+   ------------------------------------------------------------------------ */
+.ax-public-app--repair, .precision-app {
+  --ax-accent:var(--lux-accent) !important;
+  --ax-accent-strong:var(--lux-accent-strong) !important;
+  --ax-accent-soft:var(--lux-accent-soft) !important;
+  --ax-accent-ink:var(--lux-accent-ink) !important;
+  --afshar-repair-accent:var(--lux-accent) !important;
+  --afshar-repair-accent-dark:var(--lux-accent-strong) !important;
+  --afshar-repair-soft:var(--lux-accent-soft) !important;
+  --afshar-repair-highlight:var(--lux-gold) !important;
+  --afshar-repair-canvas:var(--lux-canvas) !important;
+  --afshar-repair-surface:var(--lux-surface) !important;
+  --afshar-repair-ink:var(--lux-ink) !important;
+  --afshar-repair-muted:var(--lux-muted) !important;
+  --afshar-repair-line:var(--lux-line) !important;
+  --afshar-repair-primary:var(--lux-accent) !important;
+  --afshar-repair-primary-hover:var(--lux-accent-strong) !important;
+  --afshar-repair-accent-warm:var(--lux-gold) !important;
+  --af-header-accent:var(--lux-accent) !important;
+  --af-header-accent-dark:var(--lux-accent-strong) !important;
+  --af-header-soft:var(--lux-accent-soft) !important;
+  --af-header-highlight:var(--lux-gold) !important;
+  --af-repair-accent:var(--lux-accent) !important;
+  --af-repair-accent-dark:var(--lux-accent-strong) !important;
+  --af-repair-soft:var(--lux-accent-soft) !important;
+  --af-repair-highlight:var(--lux-gold) !important;
+  --af-bottom-surface:var(--lux-navy-900) !important;
+  --af-bottom-accent:var(--lux-accent) !important;
+  --repair-accent:var(--lux-accent) !important;
+  --repair-accent-dark:var(--lux-accent-strong) !important;
+  --repair-soft:var(--lux-accent-soft) !important;
+  --repair-highlight:var(--lux-gold) !important;
+  --repair-canvas:var(--lux-canvas) !important;
+  --repair-surface:var(--lux-surface) !important;
+  --repair-ink:var(--lux-ink) !important;
+  --repair-muted:var(--lux-muted) !important;
+  --repair-line:var(--lux-line) !important;
+}
+html[data-theme="dark"] .ax-public-app--repair, html[data-theme="dark"] .precision-app {
+  --ax-canvas:var(--lux-canvas) !important; --ax-surface:var(--lux-surface) !important;
+  --ax-surface-2:var(--lux-surface-2) !important; --ax-surface-3:var(--lux-surface-3) !important; --ax-surface-4:var(--lux-surface-4) !important;
+  --ax-ink:var(--lux-ink) !important; --ax-text:var(--lux-text) !important; --ax-text-2:var(--lux-text-2) !important;
+  --ax-muted:var(--lux-muted) !important; --ax-faint:var(--lux-faint) !important;
+  --ax-line:var(--lux-line) !important; --ax-line-2:var(--lux-line-2) !important; --ax-line-strong:var(--lux-line-strong) !important;
+  background:var(--lux-canvas) !important; color:var(--lux-text) !important;
+}
+.precision-app { background:var(--lux-canvas); }
+.precision-app .repair-home { background:var(--lux-canvas) !important; }
+.precision-app .precision-hero h1 em, .precision-app .precision-section-head h2 em,
+.precision-app .precision-process h2 em, .precision-app .precision-final h2 em,
+.precision-app .ax-public-page-intro h1 em { color:var(--lux-accent-strong) !important; }
+.precision-app .precision-eyebrow, .precision-app .precision-overline, .precision-app .ax-section-overline,
+.precision-app .ax-public-service-card a, .precision-app .ax-public-page-intro__breadcrumb { color:var(--lux-accent-ink) !important; }
+.precision-app .precision-topline, .precision-app .precision-footer { background:var(--lux-navy-900) !important; }
+html[data-theme="dark"] .precision-app .ax-public-content, html[data-theme="dark"] .precision-app .precision-content { background:transparent !important; }
+
+/* Counter late orange hardcodes (brand-refresh repair block) */
+.ax-public-app--repair .precision-topline, html[data-theme="dark"] .ax-public-app--repair .precision-topline { background:var(--lux-navy-900) !important; }
+.ax-public-app--repair .precision-progress, .ax-public-app--repair .precision-progress__fill { background-color:var(--lux-accent) !important; }
+.ax-public-app--repair button.ax-button--primary, .ax-public-app--repair .ax-button--primary,
+html[data-theme="dark"] .ax-public-app--repair .precision-header-v2__cta,
+html[data-theme="dark"] .ax-public-app--repair .precision-button--primary {
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 65%) !important;
+  border-color:transparent !important;
+  color:#F4FFFD !important;
+}
+html[data-theme="dark"] .ax-public-app--repair .precision-footer { border-top-color:var(--lux-line) !important; }
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-progress-nav__item.is-active,
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-progress-nav__item.is-done { color:var(--lux-accent-strong) !important; }
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-stage__icon,
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-device__icon,
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-delivery > span { color:var(--lux-accent-strong) !important; background:var(--lux-surface-3) !important; }
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-device.is-selected,
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-delivery.is-selected { background:var(--lux-accent-soft) !important; border-color:var(--lux-accent) !important; }
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-page--form-only {
+  background:radial-gradient(ellipse at 50% 0%, rgba(44,200,184,.12), transparent 45%), var(--lux-canvas) !important;
+}
+html[data-theme="dark"] .af-module-note {
+  background:var(--lux-accent-soft) !important;
+  border-color:color-mix(in srgb, var(--lux-accent) 30%, var(--lux-line)) !important;
+  color:var(--lux-accent-ink) !important;
+}
+html[data-theme="dark"] .af-repair-issue-grid > a > span { background:var(--lux-surface-3) !important; color:var(--lux-accent-strong) !important; }
+html[data-theme="dark"] .af-module-page--repair .af-module-action--primary {
+  background:var(--lux-accent-soft) !important; border-color:var(--lux-accent) !important; color:var(--lux-accent-strong) !important;
+}
+html[data-theme="dark"] .ax-public-app--repair .precision-content {
+  --ax-canvas:var(--lux-canvas) !important; --ax-surface:var(--lux-surface) !important; --ax-surface-2:var(--lux-surface-2) !important;
+  --ax-ink:var(--lux-ink) !important; --ax-text:var(--lux-text) !important; --ax-text-2:var(--lux-text-2) !important;
+  --ax-muted:var(--lux-muted) !important; --ax-line:var(--lux-line) !important;
+  --af-repair-accent:var(--lux-accent) !important; --ax-accent:var(--lux-accent) !important;
+}
+
+/* Booking wizard — light + dark unified */
+.ax-public-app--repair .ax-booking-page--form-only {
+  background:radial-gradient(ellipse at 50% 0%, rgba(14,147,132,.10), transparent 45%), var(--lux-canvas) !important;
+}
+.ax-public-app--repair .ax-booking-stage__icon,
+.ax-public-app--repair .ax-booking-device__icon,
+.ax-public-app--repair .ax-booking-delivery > span {
+  background:var(--lux-accent-soft) !important; color:var(--lux-accent-strong) !important;
+}
+.ax-public-app--repair .ax-booking-device.is-selected,
+.ax-public-app--repair .ax-booking-delivery.is-selected {
+  background:var(--lux-accent-soft) !important; border-color:var(--lux-accent) !important;
+  box-shadow:inset 0 0 0 1px var(--lux-accent) !important;
+}
+.ax-public-app--repair .ax-booking-primary,
+.ax-public-app--repair button.ax-booking-primary {
+  background:linear-gradient(135deg,var(--lux-teal-400),var(--lux-teal-500) 65%) !important;
+  border-color:transparent !important; color:#F4FFFD !important;
+  box-shadow:0 8px 20px rgba(14,147,132,.25);
+}
+.ax-public-app--repair .ax-booking-progress__meter { background:var(--lux-surface-3) !important; }
+.ax-public-app--repair .ax-booking-progress-track span { background:var(--lux-accent) !important; }
+.ax-public-app--repair .ax-booking-progress-nav { background:var(--lux-surface) !important; }
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-progress-nav { background:var(--lux-surface) !important; }
+.ax-public-app--repair .ax-booking-progress-nav__item { color:var(--lux-muted) !important; }
+.ax-public-app--repair .ax-booking-progress-nav__item.is-active,
+.ax-public-app--repair .ax-booking-progress-nav__item.is-done { color:var(--lux-accent-strong) !important; }
+.ax-public-app--repair .ax-booking-progress-nav__item.is-active > span,
+.ax-public-app--repair .ax-booking-progress-nav__item.is-done > span {
+  border-color:var(--lux-accent) !important; background:var(--lux-accent) !important;
+  color:#04231F !important;
+}
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-progress-nav__item.is-active > span,
+html[data-theme="dark"] .ax-public-app--repair .ax-booking-progress-nav__item.is-done > span { color:#04231F !important; }
+
+/* Info pages — about/contact/faq unified */
+.ax-about-compact__experience, [data-theme="dark"] .ax-about-compact__experience {
+  background:
+    radial-gradient(120% 160% at 80% -10%, rgba(255,255,255,.16) 0%, transparent 50%),
+    linear-gradient(145deg,#153B47,#0C2431 60%,#0A1524) !important;
+  color:#fff;
+}
+.ax-about-compact__story-copy .ax-section-overline { color:var(--lux-accent-ink) !important; }
+.ax-contact-card__services a:hover { color:var(--lux-accent-strong) !important; border-color:var(--lux-accent) !important; }
+[data-theme="dark"] .ax-contact-card__services a:hover { color:var(--lux-accent-strong) !important; border-color:var(--lux-accent) !important; }

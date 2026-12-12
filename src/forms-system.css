@@ -1,0 +1,497 @@
+/*
+ * Afshar unified form design system.
+ * One visual language for every form in the product:
+ *   - store checkout/admin modals   (form-grid, admin-modal, checkout-form, track-form)
+ *   - customer & staff auth         (ax-form-field/ax-input, account-auth-card, admin-login-card)
+ *   - SIM request/track             (sim-field, sim-form-grid, sim-panel)
+ *   - wholesale apply/order         (wholesale-apply, sim-form-grid)
+ *   - platform admin panels         (admin-form-row, admin-inline-field)
+ * The canonical classes are `.af-field`, `.af-input`, `.af-select`, `.af-textarea`,
+ * `.af-form-grid`, `.af-form-message`. Legacy class families are mapped onto the
+ * same rules below, so every form converges without changing module brand colors.
+ * Accent color follows each module through `--ax-accent` (green store, blue SIM,
+ * orange repair) — the structure, sizing, spacing and states are shared.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 0. Module accent mapping — same system, each module keeps its brand */
+/* ------------------------------------------------------------------ */
+
+.sim-site {
+  --ax-accent: #1F6697;
+  --ax-accent-strong: #124B75;
+  --ax-accent-soft: rgba(31, 102, 151, .10);
+}
+
+.store-site {
+  --ax-accent: #263B33;
+  --ax-accent-strong: #1D3029;
+  --ax-accent-soft: rgba(38, 59, 51, .10);
+}
+
+.store-site--admin { --ax-accent: #263B33; }
+
+/* ------------------------------------------------------------------ */
+/* 1. Canonical field primitives                                       */
+/* ------------------------------------------------------------------ */
+
+.af-field,
+.ax-form-field,
+.sim-field,
+.admin-inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.af-field > span,
+.af-field__label,
+.ax-form-field__label,
+.sim-field > span,
+.admin-inline-field > span {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--ax-text-2);
+  letter-spacing: .01em;
+}
+
+.af-field > span b,
+.sim-field > span b { color: var(--ax-ink); }
+
+/* Required star rendered by markup; also supported via data attribute. */
+.af-field[data-required] > span::after,
+.sim-field > span:has(+ [aria-required="true"])::after { content: ''; }
+
+/* ------------------------------------------------------------------ */
+/* 2. Inputs, selects, textareas — one control everywhere              */
+/* ------------------------------------------------------------------ */
+
+.af-input,
+.ax-input,
+.sim-field > input,
+.sim-field > textarea,
+.sim-field > select,
+.sim-mobile-filter-selects select,
+.sim-search-bar > input,
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.note-field textarea,
+.coupon-box input,
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea,
+.track-form input,
+.account-auth-card input,
+.admin-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-modal select,
+.admin-modal textarea,
+.admin-form-row input,
+.admin-form-row select,
+.admin-form-row textarea,
+.admin-inline-field input,
+.admin-inline-field select,
+.settings-form input,
+.settings-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--ax-surface-2);
+  border: 1.5px solid var(--ax-line-strong);
+  border-radius: 12px;
+  color: var(--ax-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+textarea.af-input,
+.ax-textarea,
+.sim-field > textarea,
+.form-grid textarea,
+.note-field textarea,
+.admin-modal textarea,
+.admin-form-row textarea {
+  min-height: 92px;
+  padding: 11px 14px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+/* Placeholder */
+.af-input::placeholder,
+.ax-input::placeholder,
+.sim-field > input::placeholder,
+.sim-field > textarea::placeholder,
+.form-grid input::placeholder,
+.form-grid textarea::placeholder,
+.admin-modal input::placeholder,
+.admin-form-row input::placeholder,
+.admin-form-row textarea::placeholder,
+.admin-inline-field input::placeholder { color: var(--ax-faint); font-weight: 400; }
+
+/* Hover */
+.af-input:hover:not(:disabled):not(:focus),
+.ax-input:hover:not(:disabled):not(:focus),
+.sim-field > input:hover:not(:disabled),
+.sim-field > textarea:hover:not(:disabled),
+.form-grid input:hover:not(:disabled),
+.form-grid select:hover:not(:disabled),
+.form-grid textarea:hover:not(:disabled),
+.admin-modal input:hover:not(:disabled),
+.admin-modal select:hover:not(:disabled),
+.admin-form-row input:hover:not(:disabled),
+.admin-form-row select:hover:not(:disabled),
+.admin-inline-field input:hover:not(:disabled),
+.admin-inline-field select:hover:not(:disabled) { border-color: var(--ax-muted); }
+
+/* Focus — module accent with a soft ring */
+.af-input:focus,
+.ax-input:focus,
+.sim-field > input:focus,
+.sim-field > textarea:focus,
+.sim-field > select:focus,
+.sim-mobile-filter-selects select:focus,
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus,
+.note-field textarea:focus,
+.coupon-box input:focus,
+.track-form input:focus,
+.account-auth-card input:focus,
+.admin-modal input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-modal select:focus,
+.admin-modal textarea:focus,
+.admin-form-row input:focus,
+.admin-form-row select:focus,
+.admin-form-row textarea:focus,
+.admin-inline-field input:focus,
+.admin-inline-field select:focus,
+.settings-form input:focus,
+.settings-form select:focus {
+  border-color: var(--ax-accent);
+  background: var(--ax-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ax-accent) 16%, transparent);
+}
+
+/* Invalid / error state */
+.af-input[aria-invalid="true"],
+.af-input.is-invalid,
+.ax-input[aria-invalid="true"],
+.ax-input.is-invalid,
+.sim-field > input[aria-invalid="true"],
+.sim-field > textarea[aria-invalid="true"],
+.form-grid input[aria-invalid="true"],
+.form-grid textarea[aria-invalid="true"],
+.admin-modal input[aria-invalid="true"],
+.admin-form-row input[aria-invalid="true"],
+.admin-inline-field input[aria-invalid="true"] {
+  border-color: var(--ax-danger);
+  background: var(--ax-danger-soft);
+}
+.af-input[aria-invalid="true"]:focus,
+.af-input.is-invalid:focus { box-shadow: 0 0 0 3px var(--ax-danger-soft); }
+
+/* Valid / success state */
+.af-input.is-valid,
+.ax-input.is-valid { border-color: var(--ax-success); }
+
+/* Disabled + readonly */
+.af-input:disabled,
+.ax-input:disabled,
+.sim-field > input:disabled,
+.form-grid input:disabled,
+.admin-modal input:disabled,
+.admin-form-row input:disabled,
+.admin-inline-field input:disabled,
+.admin-form-row select:disabled {
+  opacity: .55;
+  background: var(--ax-surface-3);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.af-input[readonly], .ax-input[readonly] { background: var(--ax-surface-3); }
+
+/* Selects keep the native chevron look */
+select.af-input,
+.ax-input[type="select"],
+select.ax-input,
+.sim-field > select,
+.form-grid select,
+.admin-modal select,
+.admin-form-row select,
+.admin-inline-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7A85' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  background-size: 15px;
+  padding-inline-start: 34px;
+  cursor: pointer;
+}
+
+/* File input (admin product image) */
+.admin-modal input[type="file"] {
+  width: 100%;
+  padding: 9px 14px;
+  background: var(--ax-surface-2);
+  border: 1.5px dashed var(--ax-line-strong);
+  border-radius: 12px;
+  color: var(--ax-text-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.admin-modal input[type="file"]:hover { border-color: var(--ax-accent); }
+
+/* Checkbox / radio inside the unified system */
+.af-check,
+.admin-modal .check-label,
+.ax-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ax-text-2);
+  cursor: pointer;
+}
+.af-check input,
+.admin-modal .check-label input,
+.ax-consent-row input {
+  width: 17px;
+  height: 17px;
+  margin-top: 4px;
+  accent-color: var(--ax-accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Field hint + inline error text */
+.af-field__hint,
+.ax-form-field small { font-size: 11.5px; line-height: 1.8; color: var(--ax-faint); }
+.af-field__error,
+.af-field__success {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.af-field__error { color: var(--ax-danger); }
+.af-field__success { color: var(--ax-success); }
+
+/* ------------------------------------------------------------------ */
+/* 3. Form layout: grids, rows, actions                                */
+/* ------------------------------------------------------------------ */
+
+.af-form-grid,
+.ax-form-grid,
+.sim-form-grid,
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 14px;
+  align-items: start;
+}
+
+.af-form-grid .af-field--wide,
+.ax-form-grid .span-two,
+.sim-form-grid .sim-field--wide,
+.form-grid .span-two,
+.ax-form-grid .ax-form-field--wide { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .af-form-grid,
+  .ax-form-grid,
+  .sim-form-grid,
+  .form-grid { grid-template-columns: 1fr; gap: 11px; }
+}
+
+/* Horizontal admin rows become an aligned responsive grid */
+.admin-form-row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 12px !important;
+  align-items: end !important;
+  flex-wrap: wrap;
+}
+.admin-form-row .primary-btn,
+.admin-form-row .btn-ghost { justify-self: start; }
+
+/* Actions row */
+.af-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Messages: error / success / info banners                         */
+/* ------------------------------------------------------------------ */
+
+.af-form-message,
+.sim-error,
+.sim-success,
+.error-line,
+.success-banner,
+.settings-form .success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.9;
+  text-align: right;
+}
+.sim-error,
+.error-line,
+.af-form-message--error {
+  background: var(--ax-danger-soft);
+  border: 1px solid color-mix(in srgb, var(--ax-danger) 35%, transparent);
+  color: var(--ax-danger);
+}
+.sim-success,
+.success-banner,
+.af-form-message--success {
+  background: var(--ax-success-soft);
+  border: 1px solid color-mix(in srgb, var(--ax-success) 35%, transparent);
+  color: color-mix(in srgb, var(--ax-success) 78%, var(--ax-ink));
+}
+.af-form-message--info {
+  background: var(--ax-info-soft);
+  border: 1px solid color-mix(in srgb, var(--ax-info) 35%, transparent);
+  color: var(--ax-info);
+}
+
+/* Inline coupon result text keeps the same colors */
+.coupon-box .success-text { color: var(--ax-success); font-weight: 600; }
+.coupon-box .error-text { color: var(--ax-danger); font-weight: 600; }
+
+/* ------------------------------------------------------------------ */
+/* 5. Buttons: one sizing/typography system, module colors preserved   */
+/* ------------------------------------------------------------------ */
+
+button.af-button,
+.sim-primary-btn,
+.sim-secondary-btn,
+.btn-primary,
+.primary-btn,
+.btn-ghost,
+.ax-button--primary,
+.ax-button--secondary,
+.ax-button--ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease, opacity .16s ease;
+}
+button.af-button:disabled,
+.sim-primary-btn:disabled,
+.sim-secondary-btn:disabled,
+.btn-primary:disabled,
+.primary-btn:disabled,
+.btn-ghost:disabled,
+.ax-button--primary:disabled,
+.ax-button--secondary:disabled,
+.ax-button--ghost:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.sim-primary-btn:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.primary-btn:hover:not(:disabled),
+.ax-button--primary:hover:not(:disabled) { transform: translateY(-1px); }
+.sim-primary-btn:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.primary-btn:active:not(:disabled),
+.ax-button--primary:active:not(:disabled) { transform: translateY(0); }
+
+/* Secondary / ghost share structure */
+.sim-secondary-btn,
+.btn-ghost,
+.ax-button--secondary,
+.ax-button--ghost {
+  background: var(--ax-surface-2);
+  border-color: var(--ax-line-strong);
+  color: var(--ax-text);
+}
+.sim-secondary-btn:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled),
+.ax-button--secondary:hover:not(:disabled),
+.ax-button--ghost:hover:not(:disabled) { border-color: var(--ax-accent); color: var(--ax-accent); }
+
+.btn-ghost.danger { color: var(--ax-danger); }
+.btn-ghost.danger:hover:not(:disabled) { border-color: var(--ax-danger); color: var(--ax-danger); }
+
+/* Spinner */
+.spin { animation: af-spin 1s linear infinite; }
+@keyframes af-spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ */
+/* 6. Focus visibility for keyboard users across all interactive forms */
+/* ------------------------------------------------------------------ */
+
+.sim-segment button:focus-visible,
+.sim-filter-group__choices button:focus-visible,
+.af-check input:focus-visible,
+.admin-modal input[type="radio"]:focus-visible,
+.payment-options label:has(input:focus-visible) {
+  outline: 2px solid var(--ax-accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Mobile: comfortable touch targets                                */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .af-input,
+  .ax-input,
+  .sim-field > input,
+  .sim-field > textarea,
+  .sim-field > select,
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .admin-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .admin-modal select,
+  .admin-modal textarea,
+  .admin-form-row input,
+  .admin-form-row select,
+  .admin-inline-field input { min-height: 46px; font-size: 15px; }
+  .admin-form-row { grid-template-columns: 1fr !important; }
+  .admin-form-row .primary-btn,
+  .admin-form-row .btn-ghost { width: 100%; justify-content: center; }
+}
+
+/* Reduced motion: no lifting on hover */
+@media (prefers-reduced-motion: reduce) {
+  .sim-primary-btn:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled),
+  .primary-btn:hover:not(:disabled),
+  .ax-button--primary:hover:not(:disabled) { transform: none; }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">نشان فروشگاه افشار</title>
+  <desc id="desc">نشان یکپارچه فروشگاه دیجیتال، گوشی هوشمند و خدمات تخصصی افشار</desc>
+  <defs>
+    <linearGradient id="navy" x1="16" y1="12" x2="106" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#254F79"/><stop offset="1" stop-color="#0B2039"/></linearGradient>
+    <linearGradient id="emerald" x1="28" y1="24" x2="99" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#39C995"/><stop offset="1" stop-color="#087B5A"/></linearGradient>
+    <linearGradient id="gold" x1="83" y1="20" x2="109" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#F4C778"/><stop offset="1" stop-color="#D98B3D"/></linearGradient>
+  </defs>
+  <path d="M64 7.5 111 25v37.2c0 27.6-19.5 48.5-47 58.3C36.5 110.7 17 89.8 17 62.2V25L64 7.5Z" fill="url(#navy)"/>
+  <path d="m28 48 36-21 36 21" fill="none" stroke="#EAF3FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 49h60v10c0 3.7-3 6.7-6.7 6.7H40.7A6.7 6.7 0 0 1 34 59V49Z" fill="url(#emerald)"/>
+  <path d="M42 65.8v29.5c0 2.6 2.1 4.7 4.7 4.7h34.6c2.6 0 4.7-2.1 4.7-4.7V65.8" fill="none" stroke="#EAF3FB" stroke-width="5.5" stroke-linecap="round"/>
+  <rect x="52" y="69" width="24" height="26" rx="4.5" fill="#F7FBFF"/>
+  <path d="M58 75h12M58 81h12M58 87h7" stroke="#2A668B" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M96 20.5 100 28l8 1.2-5.8 5.8 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.8 8-1.2 3.2-7.5Z" fill="url(#gold)" stroke="#FBE6BC" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M27 83c4 9 11 16 20 21" fill="none" stroke="#54D6A5" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</svg>

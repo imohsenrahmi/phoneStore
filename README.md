@@ -1,6 +1,26 @@
-# پلتفرم یکپارچه لرستان موبایل افشار
+ <div align="center">
 
-یک پلتفرم یکپارچه با سه بخش اصلی کسب‌وکار، هویت بصری مستقل برای هر بخش و زیرساخت مشترک برای مدیریت عملیات، کاربران، موجودی، امور مالی و خدمات مشتریان.
+# پلتفرم یکپارچه فروشگاه موبایل
+
+### Integrated Mobile Business Platform
+
+<p>
+یک زیرساخت یکپارچه برای مدیریت فروش، سیم‌کارت و تعمیرات؛
+با هویت بصری مستقل و مدیریت متمرکز عملیات کسب‌وکار.
+</p>
+
+<img src="https://img.shields.io/badge/Platform-Integrated-263238?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Store-Emerald-059669?style=for-the-badge" />
+<img src="https://img.shields.io/badge/SIM-Blue--Amber-2563EB?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Repair-Orange-EA580C?style=for-the-badge" />
+
+<br/>
+
+**Three Business Modules · One Unified Infrastructure**
+
+</div>
+
+---
 
 ## نمای کلی پلتفرم
 
@@ -594,5 +614,16 @@ SMS_WEBHOOK_TOKEN=
 
 ---
 
-**پلتفرم یکپارچه لرستان موبایل افشار**  
-زیرساخت مشترک، سه بخش تخصصی، تجربه یکپارچه.
+<div align="center">
+
+### فروشگاه موبایل
+
+**زیرساخت مشترک، سه بخش تخصصی، تجربه یکپارچه.**
+
+<br/>
+
+<img src="https://img.shields.io/badge/MR-Engineering%20Beyond%20Code-343C43?style=for-the-badge" alt="MR Engineering"/>
+
+<sub>Designed & Engineered by MR</sub>
+
+</div>
